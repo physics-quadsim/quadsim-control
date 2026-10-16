@@ -1,20 +1,17 @@
 name: ci
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: quadsim-control
     steps:
-      # репо кладутся рядом, как у вас локально: path-зависимость ../quadsim-core
       - uses: actions/checkout@v4
-        with: { path: quadsim-control }
-      - uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository_owner }}/quadsim-core
-          path: quadsim-core
-          # для приватных репо: token: ${{ secrets.REPO_TOKEN }}
+      # Нужно, только если репо приватные: секрет организации REPO_TOKEN (PAT с доступом
+      # Contents: Read ко всем репо physics-quadsim). Для публичных репо шаг пропускается.
+      - name: Доступ к приватным репо организации
+        env:
+          REPO_TOKEN: ${{ secrets.REPO_TOKEN }}
+        if: env.REPO_TOKEN != ''
+        run: git config --global url."https://x-access-token:${REPO_TOKEN}@github.com/".insteadOf "https://github.com/"
       - uses: astral-sh/setup-uv@v6
       - run: uv sync
       - run: uv run ruff check .
