@@ -4,7 +4,13 @@ version = "0.1.0"
 description = "Управление квадрокоптером (ПИД, микшер), внешние воздействия и вычислительные эксперименты"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["quadsim-core", "numpy>=1.26", "pandas>=2.1", "matplotlib>=3.8", "pyyaml>=6"]
+dependencies = [
+    "quadsim-core",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "pyyaml>=6",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]
@@ -13,7 +19,7 @@ dev = ["pytest>=8", "ruff>=0.6"]
 # правки в core сразу видны здесь. Когда репо будут на GitHub, можно заменить на:
 # quadsim-core = { git = "https://github.com/<org>/quadsim-core", tag = "v0.1.0" }
 [tool.uv.sources]
-quadsim-core = { path = "../quadsim-core", editable = true }
+quadsim-core = { git = "https://github.com/physics-quadsim/quadsim-core", branch = "main" }
 
 [build-system]
 requires = ["hatchling"]
