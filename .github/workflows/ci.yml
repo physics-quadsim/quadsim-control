@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: quadsim-control
+    steps:
+      # репо кладутся рядом, как у вас локально: path-зависимость ../quadsim-core
+      - uses: actions/checkout@v4
+        with: { path: quadsim-control }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/quadsim-core
+          path: quadsim-core
+          # для приватных репо: token: ${{ secrets.REPO_TOKEN }}
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest
+      - run: uv run python experiments/run.py
